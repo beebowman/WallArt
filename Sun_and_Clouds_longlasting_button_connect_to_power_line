@@ -1,0 +1,78 @@
+//Sun and Clouds Motorized Project (Long-Lasting) 
+//In this project, the code turns the mini motor automatically at a specific speed. 
+//When the user presses the pushbutton on the clouds, this will start/stop the motor from turning, by directly turning on vs cutting off power the the entire Arduino. 
+//By wiring the button directly connected to the main power, we can preserve the lifespan of the arduino board and thus the lifespan of the Sun and Clouds device. 
+//A Cat6 cable is used to bring the wires discretely from the Sun and Clouds device all the way to an electronics enclosure that is close to the power outlet. 
+//For this project I used a cat6-to-terminal connector for the wires, but there are others on Adafruit.com where you can push in the wires instead of twisting the terminal block screws. 
+//For power, I used a Mini-B USB to 2-wire, and 2-wire to USB-3 Connector and a USB-3 typical iPhone adapter to plug it into the wall. 
+//For on/off, I wired one side of the button to the red of the 2-wire on the Mini-B USB, 
+//            Then, I wired the other side of the button to the red of the 2-wire on te USB-3 connector. 
+//Basically, I bought two halves of a Mini-B USB to USB3 connector so that the rugged metal button could "interrupt/control" the power going to the Arduino.
+
+
+//Motor: https://www.amazon.com/dp/B0CLYCM1CP?ref=ppx_yo2ov_dt_b_fed_asin_title 
+//(mini stepper motor, 5V DC, model 28BYJ-48) 
+//Wiring Instructions: https://lastminuteengineers.com/28byj48-stepper-motor-arduino-tutorial/
+//Wiring: Attach IN1 to pin D8 of ardunio nano, IN2 to pin D9 of arduino nano, IN3 to pin D10 of arduino nano, IN4 to pin D11 of arduino nano. 
+//         Attach 5V of Arduino Nano to + of board, and GND of Nano to - of board. 
+//Wiring for ruggedd metal pushbutton (Adafruit part # 917):  
+//         Attach 
+//Board: Arduino Nano 
+
+
+//int inputPin = A2;                // choose the pin for the capacitive touch sensor  (used to be 2!)
+//int touchState = LOW;             // we start, assuming no touch detected
+//int val = 0;                    // variable for reading the pin status
+
+
+
+
+    //delay(20);
+    //Rotate CCW quickly at 10 RPM
+    //myStepper.setSpeed(10);
+    //myStepper.step(-stepsPerRevolution);
+   // delay(100);
+
+
+
+//Includes the Arduino Stepper Library
+#include <Stepper.h>;
+
+// Defines the number of steps per rotation
+const int stepsPerRevolution = 750; //number of rotations, where 1 rotation is 2038
+//Users/bobowman/Documents/Arduino/motor_notrigger/motor_notrigger.ino
+// Creates an instance of stepper class
+// Pins entered in sequence IN1-IN3-IN2-IN4 for proper step sequence
+Stepper myStepper = Stepper(stepsPerRevolution, 8, 10, 9, 11);
+//8, 10, 9, 11
+
+void setup() {
+    // Nothing to do for the motor (Stepper Library sets pins as outputs)
+
+    //Code for the motion sensor: 
+  //pinMode(inputPin, INPUT);     // declare sensor as input
+ 
+  Serial.begin(9600);
+
+}
+
+void loop() {
+
+  //if (digitalRead(inputPin) == HIGH) { //if the input of the sensor is HIGH (motion detected)
+    	 //Rotate CW slowly at 5 RPM
+    myStepper.setSpeed(10);
+    myStepper.step(-stepsPerRevolution);
+    //delay(.5);
+
+   //This would turn the motor clockwise: 
+   //myStepper.setSpeed(10);
+    //myStepper.step(stepsPerRevolution);
+    //delay(.5);
+
+  //}
+
+
+  
+
+
+}
